@@ -1,0 +1,651 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.navbar-nav .nav-item .rr {
+  color: aliceblue;
+}
+
+/* القائمة الرئيسية (Dropdown) */
+.nav-item.dropdown .dropdown-menu {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.6s ease;
+  position: absolute;
+  top: 50px;
+  right: 10px;
+  z-index: 1000;
+  background-color: white;
+  border: none;
+  min-width: 200px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item.dropdown:hover > .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* القائمة الفرعية (تظهر لليسار) */
+
+.dropdown-submenu > .dropdown-menu {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translatey(10px);
+  transition: all 0.5s ease;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  white-space: nowrap;
+  min-width: 200px;
+  z-index: 1001;
+}
+
+.dropdown-submenu:hover > .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translatey(0);
+}
+.navbar {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: #333;
+  transition: color 0.3s;
+
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+}
+
+/* .nav-link[href="#header"].active {
+  border-bottom: none;
+} */
+
+.nav-link a {
+  position: relative;
+  text-decoration: none;
+  color: black;
+  display: inline-flex;
+  align-items: center;
+
+}
+
+/* before لرسم الخط */
+.nav-link::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: #eaeef3;
+  border-radius: 3px;
+  transition: width 0.3s ease-in-out;
+}
+
+/* عند hover */
+.nav-link:hover::before {
+  width: 60%;
+}
+
+/* خط ثابت إذا كانت فعالة */
+.nav-link.active::before {
+  width: 60%;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1); 
+}
+
+/* تنسيق الروابط داخل القائمة الفرعية */
+.dropdown-submenu .dropdown-item {
+  color: #333; /* لون النص الأساسي */
+  padding: 10px 15px;
+  transition: 0.3s, color 0.3s;
+}
+
+/* عند المرور hover على الرابط */
+.dropdown-menu .dropdown-item:hover {
+  background-color: #f1f1f1;
+  color: #007bff; /* أزرق Bootstrap */
+}
+
+@media (max-width: 991.98px) {
+  .navbar-nav .nav-item .nav-link {
+    font-size: 18px;
+    padding: 10px;
+    font-weight: 400;
+  }
+  .collapse {
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  }
+  .navbar-nav .nav-item .nav-link {
+    color: #000; /* لون النص للنسخة المتنقلة */
+  }
+  .navbar-nav .nav-item .nav-link:hover {
+    color: #007bff; /* لون النص للنسخة المتنقلة */
+  }
+  .nav-link.active::before {
+    width: 0;
+  }
+  /* القائمة الرئيسية (Dropdown) */
+  .nav-item.dropdown .dropdown-menu {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: translatey(100%);
+    transition: all 0.6s ease;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 1000;
+    background-color: white;
+    border: none;
+    min-width: 200px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+  }
+
+  .nav-item.dropdown:hover > .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .dropdown-submenu > .dropdown-menu {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: translatey(10px);
+    transition: all 0.5s ease;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    white-space: nowrap;
+    min-width: 200px;
+    z-index: 1001;
+  }
+
+  .dropdown-submenu:hover > .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translatey(0);
+  }
+  /* before لرسم الخط */
+  .nav-link::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background-color: #000000;
+    border-radius: 3px;
+    transition: width 0.3s ease-in-out;
+  }
+
+  /* عند hover */
+  .nav-link:hover::before {
+    width: 10%;
+  }
+  .title-text {
+    font-weight: bold;
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .Services-text {
+    text-align: center;
+  }
+  .Services-text h3 {
+    font-size: 60px;
+  }
+  .blog-text h3 {
+    font-size: 60px;
+  }
+  .protfolio-text h3 {
+    font-size: 60px;
+  }
+  .contact-info h3,
+  h4 {
+    font-size: 30px;
+    font-weight: 700;
+  }
+  .contact-card {
+    width: 90%;
+  }
+}
+
+.header {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../img/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.Services-text {
+  text-align: center;
+}
+.Services-text h3 {
+  font-size: 60px;
+}
+.blog-text h3 {
+  font-size: 60px;
+}
+.protfolio-text h3 {
+  font-size: 60px;
+}
+.contact-info h3,
+h4 {
+  font-size: 30px;
+  font-weight: 700;
+}
+.contact-card {
+  width: 90%;
+}
+article {
+  height: 90%;
+  color: #f1f1f1;
+}
+
+article span::before {
+  content: "";
+  animation: typing 5s infinite;
+}
+
+@keyframes typing {
+  0% {
+    content: "|";
+  }
+  3% {
+    content: "D |";
+  }
+  6% {
+    content: "De|";
+  }
+  9% {
+    content: "Dev|";
+  }
+  12% {
+    content: "Deve|";
+  }
+  15% {
+    content: "Devel|";
+  }
+  18% {
+    content: "Develo|";
+  }
+  21% {
+    content: "Develop|";
+  }
+  24% {
+    content: "Develope|";
+  }
+  27% {
+    content: "Developer|";
+  }
+  30% {
+    content: "Designer|";
+  }
+  33% {
+    content: "Designe|";
+  }
+  36% {
+    content: "Design|";
+  }
+  39% {
+    content: "Desi|";
+  }
+  42% {
+    content: "Des|";
+  }
+  45% {
+    content: "De|";
+  }
+  48% {
+    content: "D|";
+  }
+  51% {
+    content: "P|";
+  }
+  54% {
+    content: "Ph|";
+  }
+  57% {
+    content: "Pho|";
+  }
+  60% {
+    content: "Phot|";
+  }
+  63% {
+    content: "Photo|";
+  }
+  66% {
+    content: "Photog|";
+  }
+  69% {
+    content: "Photogr|";
+  }
+  72% {
+    content: "Photogra|";
+  }
+  75% {
+    content: "Photograp|";
+  }
+  78% {
+    content: "Photograph|";
+  }
+  81% {
+    content: "Photographe|";
+  }
+  84% {
+    content: "Photographer|";
+  }
+  87% {
+    content: "Freelancer|";
+  }
+  90% {
+    content: "Freelanc|";
+  }
+  93% {
+    content: "Freel|";
+  }
+  96% {
+    content: "Free|";
+  }
+  99% {
+    content: "Fre|";
+  }
+  100% {
+    content: "Fr|";
+  }
+  87% {
+    content: "freelancer|";
+  }
+}
+main {
+  background-color: #f5f5f5;
+}
+.profile-img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+}
+
+.info-text {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.title-text {
+  font-weight: bold;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.desc-text {
+  font-size: 18px;
+  color: #555;
+}
+.progress-label {
+  font-size: 16px;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+.info-me span {
+  color: #777;
+  padding-left: 1px;
+}
+.about-title {
+  font-weight: bold;
+  font-size: 24px;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.about-title::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 50%;
+  height: 4px;
+  /* padding-top: 5px; */
+  background-color: #007bff; 
+}
+
+.server {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 5px;
+  font-size: 1.2rem;
+  color: #333;
+}
+.server::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 45%;
+  width: 10%;
+  height: 4px;
+
+  background-color: #007bff;
+}
+
+.custom-card {
+  transition: all 0.3s ease;
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 10px rgba(241, 237, 237, 0.938);
+
+  background-color: #ffffff;
+}
+
+.custom-icon {
+  font-size: 40px;
+  width: 120px;
+  height: 120px;
+  border: 10px solid #007bff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+
+  transition: all 0.3s ease;
+  color: #000;
+}
+
+.custom-card:hover .custom-icon {
+  background-color: #007bff;
+  border-color: #a6c9f0;
+  color: #eee;
+}
+
+.custom-title {
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.custom-text {
+  font-size: 16px;
+  color: #555;
+}
+
+.bac {
+  background: linear-gradient(rgba(48, 87, 216, 0.5), rgba(48, 87, 216, 0.5)),
+    url(../img/counters-bg.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+.counter-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 80px;
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.counter-text {
+  white-space: nowrap;
+  text-align: center;
+}
+.counter-box i {
+  color: #ffffffb4;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 20px;
+  border: 9px solid #ffffffb4;
+  border-radius: 50%;
+  padding-top: 15px;
+  font-size: 30px;
+}
+
+.card-img-wrapper {
+  overflow: hidden;
+  position: relative;
+ 
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-wrapper img {
+  transform: scale(1.3); 
+}
+
+.testimonials {
+  background: linear-gradient(rgba(63, 142, 232, 0.7), rgba(63, 142, 232, 0.7)),
+    url(../img/overlay-bg.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #eee; 
+  opacity: 0.5;
+  margin: 0 5px;
+  transition: opacity 0.5s ease;
+}
+
+.carousel-indicators .active {
+  opacity: 1;
+}
+
+
+.footer-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.footer-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.footer-info .left,
+.footer-info .right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+a.card-title {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  transition: color 1s ease;
+}
+
+a.card-title:hover {
+  color: #007bff;
+}
+
+.contact {
+  background: linear-gradient(rgba(0, 120, 255, 0.7), rgba(0, 120, 255, 0.7)),
+    url(../img/overlay-bg.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+.social-icon {
+  width: 50px;
+  height: 50px;
+  background-color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #0d6efd;
+  transition: all 0.3s ease;
+}
+
+.social-icon i {
+  color: #111111;
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+  background-color: #0d6efd;
+  border-color: transparent;
+}
+
+.social-icon:hover i {
+  color: #fff;
+}
+
+.social-icon i {
+  transform: translateY(-10px);
+}
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: none;
+  z-index: 999;
+  width: 45px;
+  height: 45px;
+  font-size: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
